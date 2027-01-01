@@ -1,0 +1,2 @@
+0.1.0
+built with: wasm-bindgen 0.2.132 --target nodejs + wasm-opt -Oz (eikomatrix 0.1.0 from crates.io)

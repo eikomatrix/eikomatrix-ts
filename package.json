@@ -1,0 +1,47 @@
+{
+  "name": "eikomatrix",
+  "version": "0.1.0",
+  "description": "Eikomatrix Matrix Symbol super-model for TypeScript — wasm-bindgen bindings to eikomatrix (Matrix, LossReport, EikomatrixError)",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "vendor/eikomatrix-wasm/"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "build-wasm": "bash scripts/build-wasm.sh",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "BSD-2-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eikomatrix/eikomatrix-ts.git"
+  },
+  "keywords": [
+    "eikomatrix",
+    "matrix",
+    "symbol",
+    "barcode",
+    "2d-barcode",
+    "wasm",
+    "rust"
+  ],
+  "private": false,
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "typescript": "^7.0.2"
+  }
+}

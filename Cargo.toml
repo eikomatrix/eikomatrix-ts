@@ -1,0 +1,24 @@
+[package]
+name = "eikomatrix-wasm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Ribose Inc. <open.source@ribose.com>"]
+license = "BSD-2-Clause"
+repository = "https://github.com/eikomatrix/eikomatrix-ts"
+description = "wasm-bindgen bindings for eikomatrix (the Eikomatrix Matrix Symbol super-model)"
+publish = false
+
+[lib]
+name = "eikomatrix_wasm"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+eikomatrix = "0.1.0"
+wasm-bindgen = "0.2.132"
+js-sys = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
